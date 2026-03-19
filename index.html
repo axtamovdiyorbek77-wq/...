@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro To-Do List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap');
+
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Ubuntu', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .todo-card {
+            background: #fff;
+            width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #4facfe;
+        }
+
+        button#add-btn {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            border-left: 4px solid #4facfe;
+        }
+
+        /* VAZIFA BAJARILGANDA USTIDAN CHIZISH */
+        li.completed span {
+            text-decoration: line-through;
+            color: #888;
+            opacity: 0.6;
+        }
+
+        li.completed {
+            border-left-color: #ccc;
+            background: #f1f1f1;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .check-btn { color: #2ecc71; cursor: pointer; }
+        .del-btn { color: #e74c3c; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+<div class="todo-card">
+    <h2>Mening Rejalarim</h2>
+    
+    <div class="input-group">
+        <input type="text" id="todo-input" placeholder="Yangi vazifa qo'shing...">
+        <button id="add-btn">Qo'shish</button>
+    </div>
+
+    <ul id="todo-list">
+        </ul>
+</div>
+
+<script>
+    const input = document.getElementById('todo-input');
+    const addBtn = document.getElementById('add-btn');
+    const todoList = document.getElementById('todo-list');
+
+    function addTask() {
+        if (input.value.trim() === "") return;
+
+        const li = document.createElement('li');
+        
+        li.innerHTML = `
+            <span>${input.value}</span>
+            <div class="actions">
+                <i class="fas fa-check-circle check-btn"></i>
+                <i class="fas fa-trash del-btn"></i>
+            </div>
+        `;
+
+        // Ustidan o'chirish funksiyasi (Toggle)
+        const checkBtn = li.querySelector('.check-btn');
+        checkBtn.onclick = () => {
+            li.classList.toggle('completed');
+        };
+
+        // O'chirish funksiyasi
+        const delBtn = li.querySelector('.del-btn');
+        delBtn.onclick = () => {
+            li.style.transform = "translateX(20px)";
+            li.style.opacity = "0";
+            setTimeout(() => li.remove(), 300);
+        };
+
+        todoList.appendChild(li);
+        input.value = "";
+    }
+
+    addBtn.onclick = addTask;
+
+    // Enter tugmasini bosganda ham qo'shish
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') addTask();
+    });
+</script>
+
+</body>
+</html>
